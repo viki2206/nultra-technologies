@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact NULTRA | Nothing Is Beyond Us</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #ffffff;
+            color: #101828;
+            font-family: 'Glacial Indifference', 'Inter', Arial, sans-serif;
+        }
+
+        .contact-page {
+            padding: 145px 8% 90px;
+        }
+
+        .contact-heading {
+            max-width: 750px;
+            margin-bottom: 65px;
+        }
+
+        .contact-tag {
+            color: #1769ff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .contact-heading h1 {
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: 1.08;
+            margin: 0 0 22px;
+            letter-spacing: -2px;
+        }
+
+        .contact-heading h1 span {
+            color: #1769ff;
+        }
+
+        .contact-heading p {
+            color: #667085;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        .contact-info {
+            padding-top: 10px;
+        }
+
+        .contact-info h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info > p {
+            color: #667085;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 17px;
+            align-items: flex-start;
+            margin-bottom: 28px;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            background: #eef4ff;
+            color: #1769ff;
+            border-radius: 13px;
+            font-size: 21px;
+        }
+
+        .info-item h3 {
+            font-size: 15px;
+            margin: 3px 0 7px;
+        }
+
+        .info-item p,
+        .info-item a {
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.7;
+            text-decoration: none;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .info-item a:hover {
+            color: #1769ff;
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 38px;
+            flex-wrap: wrap;
+        }
+
+        .contact-social a {
+            padding: 11px 17px;
+            border: 1px solid #e5eaf2;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #101828;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .contact-social a:hover {
+            border-color: #1769ff;
+            color: #1769ff;
+        }
+
+        .contact-form-box {
+            background: #f8faff;
+            border: 1px solid #e9effa;
+            border-radius: 22px;
+            padding: 38px;
+        }
+
+        .contact-form-box h2 {
+            font-size: 27px;
+            margin: 0 0 10px;
+        }
+
+        .contact-form-box > p {
+            color: #667085;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 15px;
+            background: #fff;
+            border: 1px solid #dce3ee;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            color: #101828;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #1769ff;
+            box-shadow: 0 0 0 3px rgba(23,105,255,0.08);
+        }
+
+        .form-group textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 16px;
+            background: #1769ff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            background: #0d55d9;
+            transform: translateY(-2px);
+        }
+
+        .form-note {
+            text-align: center;
+            color: #98a2b3;
+            font-size: 11px;
+            margin-top: 15px;
+        }
+
+        .contact-bottom {
+            margin-top: 85px;
+            padding: 45px;
+            border-radius: 20px;
+            background: #101d38;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .contact-bottom h2 {
+            font-size: 30px;
+            margin: 0 0 10px;
+        }
+
+        .contact-bottom p {
+            color: #cbd5e1;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .whatsapp-button {
+            display: inline-block;
+            background: #1769ff;
+            color: white;
+            text-decoration: none;
+            padding: 15px 23px;
+            border-radius: 10px;
+            white-space: nowrap;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 900px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .contact-page {
+                padding: 120px 6% 60px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .contact-form-box {
+                padding: 23px;
+            }
+
+            .contact-bottom {
+                padding: 28px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="NULTRA Technologies">
+        </a>
+
+        <nav>
+            <a href="index.html#home">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#projects">Portfolio</a>
+            <a href="index.html#careers">Careers</a>
+        </nav>
+
+        <a href="contact.html" class="nav-button">Let's Talk ↗</a>
+
+    </header>
+
+
+    <!-- CONTACT PAGE -->
+    <main class="contact-page">
+
+        <div class="contact-heading">
+
+            <div class="contact-tag">GET IN TOUCH</div>
+
+            <h1>
+                Let's Start Something
+                <span>Extraordinary.</span>
+            </h1>
+
+            <p>
+                Have an idea, a PCB requirement or an innovative product
+                concept? Tell us about it. Let's turn your vision into
+                a real engineering solution.
+            </p>
+
+        </div>
+
+
+        <div class="contact-layout">
+
+            <!-- LEFT CONTACT INFORMATION -->
+            <div class="contact-info">
+
+                <h2>Connect With Us.</h2>
+
+                <p>
+                    Whether you are a student, startup, business or
+                    organisation, we would love to hear about your
+                    requirements.
+                </p>
+
+
+                <div class="info-item">
+
+                    <div class="info-icon">✉</div>
+
+                    <div>
+                        <h3>Email Address</h3>
+                        <a href="mailto:nultratechnologies@gmail.com">
+                            nultratechnologies@gmail.com
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-icon">⌖</div>
+
+                    <div>
+                        <h3>Our Location</h3>
+                        <p>Contact our team for current office and meeting details.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-icon">⌘</div>
+
+                    <div>
+                        <h3>Our Expertise</h3>
+                        <p>
+                            PCB Design · PCB Testing · IoT · Embedded Systems
+                            · Robotics · Product Development
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-social">
+
+                    <!-- Replace # with your actual social profile URLs -->
+                    <a href="https://www.linkedin.com/company/nultra-technologies/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    <a href="https://www.instagram.com/nultratechnologies?evlk=MXI3cWYxZTU1bTltNQ==" target="_blank" rel="noopener">Instagram ↗</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT ENQUIRY FORM -->
+            <div class="contact-form-box">
+
+                <h2>Send an Enquiry.</h2>
+
+                <p>
+                    Fill in your details and tell us what you are looking
+                    for. This form will prepare an email enquiry.
+                </p>
+
+
+                <form id="contactForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name"
+                                placeholder="Your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email"
+                                placeholder="you@example.com" required>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone"
+                                placeholder="+91 XXXXX XXXXX">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organisation">Company / College</label>
+                            <input type="text" id="organisation"
+                                placeholder="Organisation name">
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="enquiry">Enquiry Type *</label>
+
+                        <select id="enquiry" required>
+                            <option value="">Select enquiry type</option>
+                            <option>PCB Design</option>
+                            <option>PCB Testing</option>
+                            <option>PCB Fabrication / Assembly</option>
+                            <option>IoT Solutions</option>
+                            <option>Embedded Systems</option>
+                            <option>Robotics & Automation</option>
+                            <option>Product Development</option>
+                            <option>Student Project</option>
+                            <option>Internship / Career</option>
+                            <option>Business Collaboration</option>
+                            <option>Other</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="budget">Estimated Budget</label>
+
+                            <select id="budget">
+                                <option value="">Select budget</option>
+                                <option>Below ₹5,000</option>
+                                <option>₹5,000 – ₹10,000</option>
+                                <option>₹10,000 – ₹25,000</option>
+                                <option>₹25,000 – ₹50,000</option>
+                                <option>₹50,000 – ₹1,00,000</option>
+                                <option>Above ₹1,00,000</option>
+                                <option>Not decided</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="timeline">Expected Timeline</label>
+
+                            <select id="timeline">
+                                <option value="">Select timeline</option>
+                                <option>Urgent</option>
+                                <option>Within 1 week</option>
+                                <option>Within 1 month</option>
+                                <option>1–3 months</option>
+                                <option>Flexible</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="message">Project Details *</label>
+
+                        <textarea id="message"
+                            placeholder="Describe your project or requirements..."
+                            required></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-button">
+                        Send Enquiry ↗
+                    </button>
+
+                    <p class="form-note">
+                        Your email application will open with the enquiry details.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM CTA -->
+        <div class="contact-bottom">
+
+            <div>
+                <h2>Have a Quick Question?</h2>
+                <p>
+                    Connect with our team directly and discuss your
+                    engineering requirements.
+                </p>
+            </div>
+
+            <!-- Replace 91XXXXXXXXXX with your WhatsApp number -->
+            <a class="whatsapp-button"
+                href="https://wa.me/91XXXXXXXXXX"
+                target="_blank" rel="noopener">
+                Chat on WhatsApp ↗
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-top">
+
+            <div>
+                <a href="index.html" class="logo">
+                    <img src="image.png" alt="NULTRA Technologies">
+                </a>
+
+                <p class="footer-slogan">Nothing Is Beyond Us.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html#about">About</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#projects">Portfolio</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 NULTRA. All rights reserved.</p>
+            <p>Engineering the Future.</p>
+        </div>
+
+    </footer>
+
+
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const organisation = document.getElementById("organisation").value.trim();
+            const enquiry = document.getElementById("enquiry").value;
+            const budget = document.getElementById("budget").value;
+            const timeline = document.getElementById("timeline").value;
+            const message = document.getElementById("message").value.trim();
+
+            const subject = encodeURIComponent("NULTRA Website Enquiry - " + enquiry);
+
+            const body = encodeURIComponent(
+                "New enquiry from NULTRA website\n\n" +
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n" +
+                "Phone: " + phone + "\n" +
+                "Company / College: " + organisation + "\n" +
+                "Enquiry Type: " + enquiry + "\n" +
+                "Budget: " + budget + "\n" +
+                "Timeline: " + timeline + "\n\n" +
+                "Project Details:\n" + message
+            );
+
+            window.location.href =
+                "mailto:nultratechnologies@gmail.com?subject=" +
+                subject + "&body=" + body;
+
+        });
+    </script>
+
+</body>
+</html>

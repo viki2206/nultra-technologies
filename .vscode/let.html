@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NULTRA AI Assistant</title>
+
+<style>
+@font-face {
+    font-family: Glacial;
+    src: url("fonts/GlacialIndifference-Regular.otf");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Glacial, Arial, sans-serif;
+    background: #f5f8ff;
+    color: #101828;
+}
+
+/* FLOATING CHAT BUTTON */
+
+.chat-toggle {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    background: #1769ff;
+    color: white;
+    border: none;
+    padding: 16px 25px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(23,105,255,.3);
+    z-index: 1000;
+    transition: .3s;
+}
+
+.chat-toggle:hover {
+    background: #004bd6;
+    transform: translateY(-4px);
+}
+
+/* CHAT WINDOW */
+
+.chatbot {
+    position: fixed;
+    right: 30px;
+    bottom: 100px;
+    width: 390px;
+    height: 590px;
+    max-width: calc(100vw - 30px);
+    max-height: calc(100vh - 120px);
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 15px 60px rgba(16,24,40,.18);
+    border: 1px solid #e8edf5;
+    z-index: 1001;
+}
+
+.chatbot.active {
+    display: flex;
+}
+
+/* HEADER */
+
+.chat-header {
+    background: linear-gradient(135deg,#101828,#1769ff);
+    padding: 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bot-icon {
+    width: 43px;
+    height: 43px;
+    background: rgba(255,255,255,.17);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.chat-header h3 {
+    font-size: 18px;
+}
+
+.chat-header p {
+    font-size: 12px;
+    color: #d5e5ff;
+    margin-top: 5px;
+}
+
+.chat-header button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* MESSAGE AREA */
+
+.chat-messages {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+    background: #f8faff;
+}
+
+.message {
+    max-width: 90%;
+    padding: 12px 15px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 13px;
+    border-radius: 14px;
+    animation: appear .25s ease;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(8px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.bot-message {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-bottom-left-radius: 3px;
+}
+
+.user-message {
+    background: #1769ff;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+
+/* CATEGORY AND QUESTIONS */
+
+.question-area {
+    max-height: 195px;
+    overflow-y: auto;
+    padding: 12px 15px;
+    background: white;
+    border-top: 1px solid #e8edf5;
+}
+
+.category-title {
+    font-size: 12px;
+    color: #667085;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    margin: 10px 0 7px;
+}
+
+.question-btn {
+    display: block;
+    width: 100%;
+    background: white;
+    color: #1769ff;
+    border: 1px solid #dce7ff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    margin-bottom: 7px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.question-btn:hover {
+    background: #edf4ff;
+    border-color: #1769ff;
+}
+
+/* INPUT AREA */
+
+.chat-input-area {
+    padding: 12px;
+    border-top: 1px solid #e8edf5;
+    display: flex;
+    gap: 8px;
+    background: white;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #e1e7f0;
+    outline: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.chat-input-area input:focus {
+    border-color: #1769ff;
+}
+
+.send-btn {
+    background: #1769ff;
+    color: white;
+    border: none;
+    padding: 0 17px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.send-btn:hover {
+    background: #004bd6;
+}
+
+/* FOOTER */
+
+.chat-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 14px;
+    background: white;
+    border-top: 1px solid #f0f2f5;
+}
+
+.chat-footer button {
+    background: transparent;
+    border: none;
+    color: #667085;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.chat-footer button:hover {
+    color: #1769ff;
+}
+
+@media(max-width:500px) {
+    .chatbot {
+        right: 10px;
+        bottom: 85px;
+        width: calc(100vw - 20px);
+        height: min(590px, calc(100dvh - 105px));
+        max-height: calc(100dvh - 105px);
+    }
+
+    .chat-toggle {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CHAT BUTTON -->
+
+<button class="chat-toggle" id="chatToggle">
+    ✦ Let's Chat
+</button>
+
+<!-- CHAT WINDOW -->
+
+<div class="chatbot" id="chatbot">
+
+    <div class="chat-header">
+        <div class="header-info">
+            <div class="bot-icon">✦</div>
+            <div>
+                <h3>NULTRA Assistant</h3>
+                <p>● Online | Nothing Is Beyond Us</p>
+            </div>
+        </div>
+
+        <button id="closeChat" aria-label="Close chat">×</button>
+    </div>
+
+    <div class="chat-messages" id="messages" aria-live="polite">
+    </div>
+
+    <div class="question-area" id="questions">
+    </div>
+
+    <form class="chat-input-area" id="chatForm">
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Ask something about NULTRA..."
+            autocomplete="off"
+        >
+        <button class="send-btn" type="submit">➤</button>
+    </form>
+
+    <div class="chat-footer">
+        <button onclick="resetChat()">↻ Restart</button>
+        <button onclick="contactWhatsApp()">WhatsApp ↗</button>
+    </div>
+
+</div>
+
+<script>
+
+// ====================================
+// NULTRA QUESTION AND ANSWER DATABASE
+// ====================================
+
+const chatbotData = [
+
+{
+category:"Company",
+question:"What is NULTRA Technologies?",
+keywords:["nultra","company","about","business"],
+answer:"NULTRA Technologies is a technology-focused company working in PCB design, electronics, IoT solutions, embedded systems, robotics, automation and product development."
+},
+{
+category:"Company",
+question:"What does NULTRA do?",
+keywords:["services","work","what do you do"],
+answer:"We aim to transform ideas into practical technology solutions through electronics design, PCB development, IoT, embedded engineering and robotics."
+},
+{
+category:"Company",
+question:"What is NULTRA's slogan?",
+keywords:["slogan","tagline"],
+answer:"Our slogan is 'Nothing Is Beyond Us.' It represents our commitment to innovation and solving technical challenges."
+},
+{
+category:"Company",
+question:"Where is NULTRA located?",
+keywords:["location","address","office"],
+answer:"Please contact our team for our current office location and business address."
+},
+{
+category:"Company",
+question:"How can I contact NULTRA?",
+keywords:["contact","phone","email","reach"],
+answer:"You can contact us through the website's Let's Talk or Contact section."
+},
+{
+category:"Company",
+question:"Can I collaborate with NULTRA?",
+keywords:["collaboration","partner","partnership"],
+answer:"Yes! We welcome enquiries about technical collaborations, business partnerships and product development."
+},
+
+{
+category:"PCB Design",
+question:"What is PCB design?",
+keywords:["pcb","printed circuit board"],
+answer:"PCB design is the process of creating a printed circuit board layout to connect electronic components and build a functional electronic system."
+},
+{
+category:"PCB Design",
+question:"What PCB design services do you provide?",
+keywords:["pcb service","layout","routing"],
+answer:"Our PCB design services include circuit-to-board design, component placement, routing, layout development and design review, depending on project requirements."
+},
+{
+category:"PCB Design",
+question:"Can I submit my circuit diagram?",
+keywords:["circuit diagram","schematic","circuit"],
+answer:"Yes! You can share your circuit diagram, schematic, component list and technical requirements with our team for evaluation."
+},
+{
+category:"PCB Design",
+question:"Can you design a custom PCB?",
+keywords:["custom pcb","new pcb"],
+answer:"Yes. Share your project requirements, board dimensions, circuit details and preferred specifications. Our team can review the feasibility."
+},
+{
+category:"PCB Design",
+question:"Can you modify an existing PCB?",
+keywords:["modify pcb","change pcb","existing board"],
+answer:"You can submit your existing PCB design and explain the changes required. Our team can review the modification requirements."
+},
+{
+category:"PCB Design",
+question:"What files are needed for PCB design?",
+keywords:["files","gerber","file format"],
+answer:"Useful files include circuit schematics, component lists, board dimensions, design requirements and reference files."
+},
+
+{
+category:"PCB Testing",
+question:"What is PCB testing?",
+keywords:["testing","test pcb"],
+answer:"PCB testing involves checking a circuit board for electrical, functional and assembly-related issues."
+},
+{
+category:"PCB Testing",
+question:"Do you provide PCB inspection?",
+keywords:["inspection","inspect","checking"],
+answer:"PCB inspection requirements can be discussed with our team. Share the board details and the type of inspection you need."
+},
+{
+category:"PCB Testing",
+question:"Can you check PCB errors?",
+keywords:["errors","debugging","fault"],
+answer:"You can submit your PCB design or explain the issue. Our team can review the requirements and discuss possible checking procedures."
+},
+{
+category:"PCB Testing",
+question:"Can you test a non-working PCB?",
+keywords:["not working","damaged pcb","repair"],
+answer:"You can enquire about troubleshooting a non-working PCB. Provide the board details, symptoms and circuit information."
+},
+
+{
+category:"IoT Solutions",
+question:"What IoT services do you offer?",
+keywords:["iot","internet of things"],
+answer:"We work on IoT-based solutions involving connected devices, sensors, microcontrollers, data collection and monitoring applications."
+},
+{
+category:"IoT Solutions",
+question:"Can you develop a custom IoT project?",
+keywords:["custom iot","iot project"],
+answer:"Yes! Explain your application, required sensors, connectivity, monitoring needs and expected output. Our team can discuss a suitable solution."
+},
+{
+category:"IoT Solutions",
+question:"Do you work with ESP32?",
+keywords:["esp32","esp"],
+answer:"ESP32-based projects can be discussed, including wireless communication, sensor integration and connected-device applications."
+},
+{
+category:"IoT Solutions",
+question:"Do you work with Arduino?",
+keywords:["arduino"],
+answer:"Arduino-based electronics and automation project requirements can be discussed with our team."
+},
+{
+category:"IoT Solutions",
+question:"Can I monitor sensor data on a website?",
+keywords:["sensor data","dashboard","monitoring"],
+answer:"Yes. IoT systems can be designed to collect sensor readings and display them through a web dashboard."
+},
+{
+category:"IoT Solutions",
+question:"Can you develop smart agriculture systems?",
+keywords:["agriculture","farming","smart farming"],
+answer:"Smart agriculture applications such as soil monitoring, water management, sensor-based automation and connected farm monitoring can be discussed."
+},
+
+{
+category:"Embedded Systems",
+question:"What are embedded systems?",
+keywords:["embedded","microcontroller"],
+answer:"Embedded systems combine hardware and software to perform dedicated functions in electronic products and devices."
+},
+{
+category:"Embedded Systems",
+question:"What embedded services do you provide?",
+keywords:["firmware","embedded service"],
+answer:"We work on embedded-system development requirements involving microcontrollers, sensors, firmware, hardware integration and device control."
+},
+{
+category:"Embedded Systems",
+question:"Do you work with Raspberry Pi?",
+keywords:["raspberry","raspberry pi"],
+answer:"Raspberry Pi-based applications, device integration, monitoring and automation projects can be discussed."
+},
+{
+category:"Embedded Systems",
+question:"Can you develop custom firmware?",
+keywords:["firmware","programming"],
+answer:"Firmware development requirements can be evaluated based on the microcontroller, hardware, communication protocols and required functionality."
+},
+{
+category:"Embedded Systems",
+question:"Which communication protocols are used?",
+keywords:["uart","spi","i2c","mqtt","protocol"],
+answer:"Depending on the application, protocols such as UART, SPI, I2C, MQTT, HTTP, Wi-Fi and Bluetooth may be used."
+},
+
+{
+category:"Robotics & Automation",
+question:"What robotics services do you offer?",
+keywords:["robotics","robot"],
+answer:"We work on robotics and automation-related development requirements, including electronic control systems, sensors, motors and embedded integration."
+},
+{
+category:"Robotics & Automation",
+question:"Can you develop a custom robot?",
+keywords:["custom robot","robot development"],
+answer:"Share the robot's purpose, movements, operating environment, payload and control requirements. Our team can discuss the project feasibility."
+},
+{
+category:"Robotics & Automation",
+question:"Do you develop automation systems?",
+keywords:["automation","industrial automation"],
+answer:"Automation projects involving electronic controls, sensors, actuators and embedded systems can be discussed."
+},
+{
+category:"Robotics & Automation",
+question:"Can you build a robotic prototype?",
+keywords:["prototype robot","robot prototype"],
+answer:"You can submit your prototype idea, functionality and hardware requirements for evaluation."
+},
+
+{
+category:"Product Development",
+question:"What is product development?",
+keywords:["product","development"],
+answer:"Product development involves turning an idea into a working product through planning, electronics design, prototyping, testing and refinement."
+},
+{
+category:"Product Development",
+question:"Can you convert my idea into a product?",
+keywords:["my idea","idea into product"],
+answer:"We welcome product development enquiries. Share your idea, expected features, target users and technical requirements."
+},
+{
+category:"Product Development",
+question:"Do you develop electronic prototypes?",
+keywords:["electronic prototype","prototype"],
+answer:"Prototype development requirements can be discussed based on the circuit, components, PCB, enclosure and required functionality."
+},
+{
+category:"Product Development",
+question:"Can I request a custom electronic device?",
+keywords:["custom device","electronic device"],
+answer:"Yes. Describe the device, its purpose, required functions and expected specifications so our team can review your request."
+},
+
+{
+category:"PCB Orders & Pricing",
+question:"How can I place a PCB order?",
+keywords:["order","place order","buy pcb"],
+answer:"Use the PCB enquiry or order section on our website. Provide your board specifications, quantity, dimensions and design files if available."
+},
+{
+category:"PCB Orders & Pricing",
+question:"What information is required for a PCB quote?",
+keywords:["quote","quotation","pcb price"],
+answer:"Please provide board dimensions, layer count, quantity, thickness, copper weight, surface finish and Gerber files if available."
+},
+{
+category:"PCB Orders & Pricing",
+question:"How much does PCB design cost?",
+keywords:["design cost","design price","cost"],
+answer:"PCB design pricing depends on circuit complexity, board size, layers, components and project requirements. Contact our team for a quotation."
+},
+{
+category:"PCB Orders & Pricing",
+question:"How much does PCB manufacturing cost?",
+keywords:["manufacturing cost","manufacturing price"],
+answer:"Manufacturing costs depend on board specifications, quantity, materials, finishing and manufacturing requirements. Submit your specifications for a quotation."
+},
+{
+category:"PCB Orders & Pricing",
+question:"What is the minimum PCB order quantity?",
+keywords:["minimum quantity","moq","minimum order"],
+answer:"Minimum order quantity depends on the required service and manufacturing arrangement. Please contact our team with your requirements."
+},
+{
+category:"PCB Orders & Pricing",
+question:"Can I upload Gerber files?",
+keywords:["gerber","upload files","upload"],
+answer:"Gerber files are useful for PCB manufacturing enquiries. Use the order submission facility when available or contact our team to share the files."
+},
+{
+category:"PCB Orders & Pricing",
+question:"How can I check my order status?",
+keywords:["order status","tracking","track order"],
+answer:"Order tracking can be provided through the customer portal once the order management system is available. You can also contact our team."
+},
+{
+category:"PCB Orders & Pricing",
+question:"Can I request a quotation?",
+keywords:["request quote","estimate","quotation"],
+answer:"Yes! Submit your project description, technical specifications and estimated quantity through the website enquiry section."
+},
+
+{
+category:"Portfolio & Projects",
+question:"Where can I see your projects?",
+keywords:["portfolio","projects","project"],
+answer:"Visit the Portfolio section of our website to explore project demonstrations and work published by NULTRA."
+},
+{
+category:"Portfolio & Projects",
+question:"Can I request a similar project?",
+keywords:["similar project","reference project"],
+answer:"Yes. Share the reference project, expected features and your requirements. Our team can discuss a customized version."
+},
+{
+category:"Portfolio & Projects",
+question:"Can I submit my project idea?",
+keywords:["submit idea","project idea"],
+answer:"Absolutely! Share your project idea through the contact section so our team can review it."
+},
+
+{
+category:"Students & Careers",
+question:"Can students apply to NULTRA?",
+keywords:["student","students","apply"],
+answer:"Students can contact our team to enquire about available internships, training and project opportunities."
+},
+{
+category:"Students & Careers",
+question:"Do you provide internships?",
+keywords:["internship","intern"],
+answer:"For current internship availability, eligibility and application details, please contact our team through the Careers section."
+},
+{
+category:"Students & Careers",
+question:"How can I apply for a job?",
+keywords:["job","career","vacancy"],
+answer:"Check the Careers section for available opportunities and application instructions."
+},
+{
+category:"Students & Careers",
+question:"Can freshers apply?",
+keywords:["fresher","graduate"],
+answer:"You can enquire about fresher opportunities by sharing your resume, educational background and technical skills."
+},
+{
+category:"Students & Careers",
+question:"Can students work on real-world projects?",
+keywords:["real world","student project","learning"],
+answer:"You can contact our team to discuss project-based learning and possible technical collaboration opportunities."
+},
+
+{
+category:"Business & Support",
+question:"Can companies work with NULTRA?",
+keywords:["company collaboration","business","corporate"],
+answer:"Yes. Businesses can contact us regarding PCB design, electronics development, IoT, embedded systems and automation requirements."
+},
+{
+category:"Business & Support",
+question:"How do I request technical support?",
+keywords:["support","technical issue","help"],
+answer:"Explain the technical issue, product or project details and any error information. Our team can review your support enquiry."
+},
+{
+category:"Business & Support",
+question:"Can I schedule a meeting?",
+keywords:["meeting","appointment","schedule"],
+answer:"You can submit a meeting request through the contact section with your preferred date, time and discussion topic."
+},
+{
+category:"Business & Support",
+question:"I have another question. What should I do?",
+keywords:["other question","anything else"],
+answer:"Please use the Contact section to send your enquiry. Our team can help with questions that are not covered here."
+}
+
+];
+
+// ====================================
+// CHATBOT FUNCTIONALITY
+// ====================================
+
+const chatbot = document.getElementById("chatbot");
+const messages = document.getElementById("messages");
+const questions = document.getElementById("questions");
+const userInput = document.getElementById("userInput");
+
+document.getElementById("chatToggle").onclick = () => {
+    chatbot.classList.toggle("active");
+    if (chatbot.classList.contains("active")) {
+        userInput.focus();
+    }
+};
+
+document.getElementById("closeChat").onclick = () => {
+    chatbot.classList.remove("active");
+};
+
+function addMessage(text, type) {
+    const div = document.createElement("div");
+    div.className = "message " +
+        (type === "user" ? "user-message" : "bot-message");
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function showWelcome() {
+    addMessage(
+        "Hello! 👋 Welcome to NULTRA Technologies.\n\nI'm your virtual assistant. Select a category or ask me a question about our services.",
+        "bot"
+    );
+}
+
+function showQuestions() {
+    questions.innerHTML = "";
+
+    const categories = [...new Set(
+        chatbotData.map(item => item.category)
+    )];
+
+    categories.forEach(category => {
+        const heading = document.createElement("div");
+        heading.className = "category-title";
+        heading.textContent = category;
+        questions.appendChild(heading);
+
+        chatbotData
+            .filter(item => item.category === category)
+            .forEach(item => {
+                const button = document.createElement("button");
+                button.className = "question-btn";
+                button.textContent = item.question;
+
+                button.onclick = () => {
+                    addMessage(item.question, "user");
+
+                    setTimeout(() => {
+                        addMessage(item.answer, "bot");
+                    }, 300);
+                };
+
+                questions.appendChild(button);
+            });
+    });
+}
+
+// ====================================
+// SEARCH QUESTIONS BY KEYWORD
+// ====================================
+
+function findAnswer(text) {
+    const query = text.toLowerCase().trim();
+
+    const exact = chatbotData.find(item =>
+        item.question.toLowerCase() === query
+    );
+
+    if (exact) return exact;
+
+    const matches = chatbotData.map(item => {
+        const words = [
+            item.question.toLowerCase(),
+            ...item.keywords.map(k => k.toLowerCase())
+        ];
+
+        const score = words.reduce((total, word) => {
+            return total +
+                (query.includes(word) || word.includes(query) ? 1 : 0);
+        }, 0);
+
+        return {item, score};
+    });
+
+    matches.sort((a,b) => b.score - a.score);
+
+    return matches[0].score > 0 ? matches[0].item : null;
+}
+
+function handleUserQuestion(text) {
+    if (!text.trim()) return;
+
+    addMessage(text, "user");
+    userInput.value = "";
+
+    const result = findAnswer(text);
+
+    setTimeout(() => {
+        if (result) {
+            addMessage(result.answer, "bot");
+        } else {
+            addMessage(
+                "Thank you for contacting NULTRA! I don't have a predefined answer for that question yet. Please contact our team through the Contact section for further assistance.",
+                "bot"
+            );
+        }
+    }, 350);
+}
+
+// ====================================
+// INPUT SUBMISSION
+// ====================================
+
+document.getElementById("chatForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    handleUserQuestion(userInput.value);
+});
+
+// ====================================
+// RESET CHAT
+// ====================================
+
+function resetChat() {
+    messages.innerHTML = "";
+    showWelcome();
+    userInput.value = "";
+}
+
+// ====================================
+// WHATSAPP CONTACT
+// ====================================
+
+// Replace with your WhatsApp number.
+// Include country code, without + or spaces.
+
+const whatsappNumber = "91XXXXXXXXXX";
+
+function contactWhatsApp() {
+    if (whatsappNumber.includes("X")) {
+        addMessage(
+            "WhatsApp is not configured yet. Please contact us through the website Contact section.",
+            "bot"
+        );
+        return;
+    }
+
+    const message = encodeURIComponent(
+        "Hello NULTRA Technologies! I would like to enquire about your services."
+    );
+
+    window.open(
+        "https://wa.me/" + whatsappNumber + "?text=" + message,
+        "_blank"
+    );
+}
+
+// ====================================
+// START CHATBOT
+// ====================================
+
+showWelcome();
+showQuestions();
+
+</script>
+
+</body>
+</html>
