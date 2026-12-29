@@ -1106,29 +1106,49 @@ footer {
 ===================================== */
 
 @media (max-width: 768px) {
-
-    /* NAVBAR */
     .navbar {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
         align-items: center;
-        gap: 18px;
-        padding: 18px 4%;
+        gap: 5px;
+        padding: 8px 4%;
     }
 
-    .navbar nav {
-        width: 100%;
-        justify-content: center;
-        gap: 12px 20px;
-    }
-
-    .navbar nav a {
-        font-size: 13px;
+    .logo img {
+        width: 120px;
+        height: 50px;
     }
 
     .nav-button {
-        display: inline-block;
+        padding: 9px 14px;
+        font-size: 12px;
     }
 
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 12px 18px;
+        margin-top: 3px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        row-gap: 3px;
+        padding: 7px 4%;
+    }
+
+    .logo img {
+        width: 105px;
+        height: 45px;
+    }
+
+    .navbar nav {
+        gap: 10px 14px;
+    }
+}
     /* HERO */
     .hero {
         min-height: auto;
