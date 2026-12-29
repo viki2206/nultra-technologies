@@ -1312,3 +1312,18 @@ footer {
         font-size: 29px;
     }
 }
+@media (max-width: 600px) {
+  .navbar {
+    row-gap: 8px; /* Reduce space between logo/button row and nav links */
+  }
+
+  .nav-menu {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .logo,
+  .nav-action {
+    margin-bottom: 0;
+  }
+}
